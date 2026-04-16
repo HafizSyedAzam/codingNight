@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        :root {
+            --color-background-dark: #040222;
+            --color-background-medium: #110e2c;
+            --color-text-primary: #e6e1e1;
+            --color-text-secondary: #b0b0b0;
+            --color-border-subtle: #444444;
+            --color-accent-primary: #00ff85;
+            --color-accent-secondary: #f7ce29;
+            --shadow-glow: 0 0 15px rgba(0, 255, 133, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-background-dark);
+        }
+
+        #nav-header {
+            background-color: var(--color-background-dark);
+            box-shadow: 1px 10px 9px 0px rgba(43, 58, 148, 0.5);
+        }
+
+        .navbar {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 35px;
+            height: 80px;
+            position: relative;
+        }
+
+        .logo img {
+            height: 60px;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin: 3px;
+            margin-top: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-weight: 900;
+            font-size: 14px;
+            transition: 0.3s;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid var(--color-background-dark);
+        }
+
+        .nav-links a.active {
+            background-color: var(--color-accent-primary);
+            color: var(--color-background-dark);
+            border: 1px solid var(--color-accent-primary);
+
+        }
+
+        .nav-links a:hover {
+            border: 1px solid var(--color-accent-primary);
+        }
+
+        .nav-right-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .signup-btn {
+            background-color: var(--color-background-medium);
+            color: var(--color-accent-primary);
+            padding: 10px 20px;
+            border: 1px solid var(--color-accent-primary);
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+            transition-duration: 0.3s;
+        }
+
+        .signup-btn:hover {
+            background-color: var(--color-text-secondary);
+            border: 1px solid var(--color-text-secondary);
+            color: var(--color-background-dark);
+        }
+
+        .menu-btn {
+            color: var(--color-text-secondary);
+            font-size: 25px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #click {
+            display: none;
+        }
+
+        .style-switcher {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .s-icon {
+            background-color: var(--color-accent-primary);
+            color: var(--color-background-dark);
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            line-height: 40px;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 18px;
+            transition-duration: 0.3s;
+        }
+
+        .s-icon:hover {
+            background-color: var(--color-background-medium);
+            color: var(--color-text-secondary);
+        }
+
+        .theme-colors {
+            position: absolute;
+            right: 0;
+            top: 75px;
+            background-color: var(--color-background-dark);
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            min-width: 220px;
+            box-shadow: 7px 6px 7px 3px rgba(43, 58, 148, 0.5);
+            color: #fff;
+            z-index: 1002;
+        }
+
+        .theme-colors.open {
+            display: block;
+        }
+
+        .hide-btn {
+            display: none !important;
+        }
+
+        .logout-btn {
+            background: var(--color-background-dark);
+            border: none;
+            color: var(--color-text-secondary);
+            padding: 8px 15px;
+            border: 1px solid var(--color-accent-primary);
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0 auto;
+            margin-top: 10px;
+            width: 100%;
+            transition-duration: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--color-accent-primary);
+            color: var(--color-background-dark);
+        }
+
+        .logout-btn i {
+            font-size: larger;
+        }
+
+        .close-popup {
+            cursor: pointer;
+            text-align: right;
+            font-size: 25px;
+            display: flex;
+            justify-content: right;
+            border-bottom: 1px solid var(--color-accent-primary);
+            margin-bottom: 10px;
+        }
+
+        /* --- Responsive Logic --- */
+        @media (max-width: 500px) {
+            .theme-colors {
+                right: -50px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .menu-btn {
+                display: block;
+                order: 3;
+            }
+
+            .logo {
+                order: 1;
+            }
+
+            .nav-right-section {
+                order: 2;
+                margin-left: auto;
+                margin-right: 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                background: #0b0b22;
+                height: 100vh;
+                width: 260px;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 80px 30px;
+                transition: 0.4s ease;
+                z-index: 1000;
+                border-left: 2px solid #26e673;
+            }
+
+            #click:checked~.nav-links {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+                width: 100%;
+            }
+
+            .close-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                color: white;
+                font-size: 30px;
+                cursor: pointer;
+            }
+        }
+    </style>
+   
+</head>
+
+<body>
+    <header id="nav-header">
+
+        <nav class="navbar">
+            <div class="logo">
+                <a href="./index.html">
+                    <img src="./logo2.png" alt="lll">
+                </a>
+            </div>
+
+            <input type="checkbox" id="click">
+            <label for="click" class="menu-btn"><i class="fas fa-bars"></i></label>
+
+            <ul class="nav-links">
+                <li><label for="click" class="close-btn">&times;</label></li>
+                <li><a href="index.html" class="active">HOME</a></li>
+                <li><a href="./view/about.html">ABOUT</a></li>
+                <li><a href="#">GALLERY</a></li>
+                <li><a href="#">PRODUCTS</a></li>
+                <li><a href="#">CONTACT</a></li>
+            </ul>
+
+            <div class="nav-right-section">
+                <a href="./aouth/signup.html" id="loginBtn" class="signup-btn">Sign Up</a>
+
+                <div id="account" class="style-switcher hide-btn">
+                    <div class="s-icon" onclick="toggleThemePanel()">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="theme-colors" id="theme-panel">
+                        <span class="close-popup" onclick="toggleThemePanel()">&times;</span>
+                        <h2 id="accUserName"
+                            style="margin-bottom: 5px; font-size: 25px; text-align: center; color: #26e673;"></h2>
+                        <p id="accUserEmail"
+                            style="font-size: 16px; text-align: center; margin: 15px 0px; color: #ccc;">
+                        </p>
+                        <button class="logout-btn" onclick="logout()"><i
+                                class="fa-solid fa-sign-out-alt"></i>Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+</body>
+
+</html>
